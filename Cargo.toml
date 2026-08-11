@@ -1,8 +1,18 @@
 [package]
 name = "plaza-network"
-version = "0.1.0"
+version = "0.1.0-dp1"
 edition = "2021"
+description = "Virtual networking stack for PlazaVM — IPAM, firewall, DNS, port forwarding, service discovery"
 
 [dependencies]
 plaza-foundation = { version = "0.1.0-dp1", path = "../../shared/plaza-foundation" }
-serde = { workspace = true, features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "net"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "test-util"] }
+
+[workspace]
